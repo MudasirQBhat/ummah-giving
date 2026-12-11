@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ummah Giving — Find Trusted Muslim Charities</title>
+  <meta name="description" content="A curated directory of verified Muslim charitable organizations. Filter by cause, region, and find exactly where your donation goes.">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="icon" type="image/png" sizes="256x256" href="favicon-256.png">
+  <link rel="apple-touch-icon" href="favicon-256.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="header-content">
+        <a href="/" class="logo">
+          <svg class="logo-svg" viewBox="0 0 40 40" width="36" height="36" aria-hidden="true">
+            <rect width="40" height="40" rx="9" fill="currentColor" opacity="0.1"/>
+            <path fill-rule="evenodd" d="M14.5 7a13 13 0 1 0 0 26 13 13 0 1 0 0-26z M19 10.5a9.5 9.5 0 1 1 0 19 9.5 9.5 0 1 1 0-19z" fill="currentColor"/>
+            <path d="M29 13.5l.8 2.5h2.6l-2.1 1.5.8 2.5-2.1-1.6-2.1 1.6.8-2.5-2.1-1.5h2.6z" fill="currentColor"/>
+          </svg>
+          <span class="logo-text">Ummah Giving</span>
+        </a>
+        <nav class="header-nav">
+          <a href="#charities" class="nav-link">Browse Charities</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-pattern"></div>
+    <div class="hero-overlay"></div>
+    <div class="container hero-container">
+      <div class="hero-badge">Trusted Muslim Charity Directory</div>
+      <h1>Give with <em>confidence</em>,<br>give with <em>purpose</em>.</h1>
+      <p class="hero-sub">One place to find verified Muslim charitable organizations worldwide. Filter by cause, region, or search by name — every listing shows exactly where your donation goes.</p>
+      <div class="search-box">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="searchInput" placeholder="Search by charity name, cause, or region..." autocomplete="off">
+        <div class="search-hint">Try "Palestine", "Orphans", or "Zakat"</div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num" id="statCharities">20</span><span class="stat-label">Verified Charities</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num" id="statRegions">15+</span><span class="stat-label">Regions Covered</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num" id="statCauses">12+</span><span class="stat-label">Causes</span></div>
+      </div>
+    </div>
+  </section>
+
+  <main class="main-content" id="charities">
+    <div class="container">
+      <div class="layout">
+
+        <aside class="filters-panel" id="filtersPanel">
+          <div class="filters-header">
+            <h2>Filters</h2>
+            <div class="filters-header-actions">
+              <button class="clear-btn" id="clearFilters">Clear all</button>
+              <button class="filter-close-btn" id="filterCloseBtn" aria-label="Close filters">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><path d="M18 6 6 18M6 6l12 12"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <h3>Cause</h3>
+            <div class="filter-options" id="causeFilters"></div>
+          </div>
+
+          <div class="filter-group">
+            <h3>Region</h3>
+            <div class="filter-options" id="regionFilters"></div>
+          </div>
+
+          <div class="filter-group">
+            <h3>Organization Type</h3>
+            <div class="filter-options" id="typeFilters"></div>
+          </div>
+        </aside>
+
+        <div class="results-area">
+          <div class="results-header">
+            <p class="results-count" id="resultsCount"></p>
+            <button class="mobile-filter-btn" id="mobileFilterBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/></svg>
+              Filters
+            </button>
+          </div>
+          <div class="charity-grid" id="charityGrid"></div>
+          <div class="no-results" id="noResults" hidden>
+            <div class="no-results-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="48" height="48"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M8 11h6"/></svg>
+            </div>
+            <p>No charities match your current filters.</p>
+            <button class="clear-btn-outlined" id="clearFilters2">Clear all filters</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <div class="filter-backdrop" id="filterBackdrop" hidden></div>
+
+  <div class="modal-overlay" id="modalOverlay" hidden>
+    <div class="modal" id="modal" role="dialog" aria-modal="true">
+      <button class="modal-close" id="modalClose" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <section class="about-section" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-card">
+          <div class="about-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="28" height="28"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+          </div>
+          <h3>Verified Only</h3>
+          <p>Every charity listed is a registered, established organization with published financial records.</p>
+        </div>
+        <div class="about-card">
+          <div class="about-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="28" height="28"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>No Money Handling</h3>
+          <p>We never collect or process donations. You donate directly on each charity's official website.</p>
+        </div>
+        <div class="about-card">
+          <div class="about-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="28" height="28"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </div>
+          <h3>Full Transparency</h3>
+          <p>Each listing shows exactly how your donation is used, what payment methods are accepted, and how the org is governed.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <svg class="logo-svg" viewBox="0 0 40 40" width="24" height="24" aria-hidden="true">
+            <path fill-rule="evenodd" d="M14.5 7a13 13 0 1 0 0 26 13 13 0 1 0 0-26z M19 10.5a9.5 9.5 0 1 1 0 19 9.5 9.5 0 1 1 0-19z" fill="currentColor"/>
+            <path d="M29 13.5l.8 2.5h2.6l-2.1 1.5.8 2.5-2.1-1.6-2.1 1.6.8-2.5-2.1-1.5h2.6z" fill="currentColor"/>
+          </svg>
+          <span>Ummah Giving</span>
+        </div>
+        <p>A free directory to help the Ummah give with confidence. We do not collect, process, or handle any donations.</p>
+        <p class="footer-disclaimer">Always verify organizations independently before donating. Listing here is not an endorsement.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
