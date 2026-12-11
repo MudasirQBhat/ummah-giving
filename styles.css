@@ -840,6 +840,39 @@ body {
   opacity: 0.6;
 }
 
+.footer-built {
+  margin-top: 16px !important;
+  font-size: 13px !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.footer-built a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.footer-built a:hover {
+  text-decoration: underline;
+}
+
+.heart-icon {
+  color: #e74c3c;
+  animation: heartbeat 1.2s ease-in-out infinite;
+  vertical-align: middle;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  14% { transform: scale(1.2); }
+  28% { transform: scale(1); }
+  42% { transform: scale(1.2); }
+  56% { transform: scale(1); }
+}
+
 /* ===== Filter Backdrop (mobile) ===== */
 .filter-backdrop {
   position: fixed;
